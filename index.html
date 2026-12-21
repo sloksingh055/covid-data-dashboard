@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>COVID Data Dashboard (Sample)</title>
+<style>body{font-family:system-ui,sans-serif;background:#f1f5f9;padding:32px}main{max-width:860px;margin:auto}.warn{background:#fef3c7;border:2px solid #f59e0b;padding:14px;border-radius:10px;font-weight:700}.cards{display:flex;gap:16px;flex-wrap:wrap;margin:18px 0}.card{background:#fff;padding:20px;border-radius:12px;flex:1;min-width:160px}.card b{font-size:28px}canvas{background:#fff;border-radius:12px;width:100%}select{padding:9px;border-radius:8px}</style></head>
+<body><main><h1>COVID Data Dashboard</h1><p class="warn">SAMPLE DATA FOR DEMO - NOT REAL STATISTICS. All numbers below are made up.</p>
+<label>Region (sample): <select id="region" onchange="draw()"><option>Sample Region A</option><option>Sample Region B</option><option>Sample Region C</option></select></label>
+<div class="cards"><div class="card">Sample cases<br><b id="cases"></b></div><div class="card">Sample recovered<br><b id="rec"></b></div><div class="card">Sample deaths<br><b id="deaths"></b></div></div>
+<h2>Sample daily cases (bar) and trend (line)</h2><canvas id="c" width="820" height="340"></canvas></main>
+<script>
+const DATA=[[120,150,135,180,210,195,230,260,240,220],[80,95,110,105,130,125,140,135,120,115],[300,280,320,360,340,390,420,400,380,350]];
+function draw(){const d=DATA[document.getElementById('region').selectedIndex];const total=d.reduce((a,b)=>a+b,0);document.getElementById('cases').textContent=total;document.getElementById('rec').textContent=Math.round(total*0.92);document.getElementById('deaths').textContent=Math.round(total*0.015);const cv=document.getElementById('c'),x=cv.getContext('2d');x.clearRect(0,0,820,340);const mx=Math.max(...d),bw=64;d.forEach((v,i)=>{const h=v/mx*280;x.fillStyle='#38bdf8';x.fillRect(50+i*76,310-h,bw,h);x.fillStyle='#334155';x.fillText(v,62+i*76,300-h)});x.strokeStyle='#dc2626';x.lineWidth=2;x.beginPath();d.forEach((v,i)=>{const px=82+i*76,py=310-v/mx*280;i?x.lineTo(px,py):x.moveTo(px,py)});x.stroke()}
+draw();
+</script></body></html>
